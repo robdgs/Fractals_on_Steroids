@@ -6,7 +6,7 @@
 /*   By: rd-agost <rd-agost@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/16 15:26:24 by rd-agost          #+#    #+#             */
-/*   Updated: 2026/01/17 14:57:59 by rd-agost         ###   ########.fr       */
+/*   Updated: 2026/01/17 17:08:25 by rd-agost         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,8 +21,6 @@ void	ft_print_usage(void)
 	write(1, "Examples:\n", 10);
 	write(1, "  ./fractol mandelbrot\n", 23);
 	write(1, "  ./fractol julia -0.7 0.27015\n", 35);
-
-	
 }
 
 void	error_exit(char *msg)
@@ -41,7 +39,10 @@ static int	ft_validate_args(int ac, char **av)
 	if (ft_strcmp(av[1], "mandelbrot") == 0 && ac == 2)
 		return (1);
 	if (ft_strcmp(av[1], "julia") == 0 && ac == 4)
+	{
+		ft_validate_julia_params(&av[2]);
 		return (1);
+	}
 	return (0);
 }
 
@@ -55,6 +56,5 @@ int	main(int ac, char **av)
 	if (!app)
 		error_exit("Failed to initialize application");
 	ft_app_run(app);
-	
 	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: rd-agost <rd-agost@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/16 15:25:32 by rd-agost          #+#    #+#             */
-/*   Updated: 2026/01/17 14:50:11 by rd-agost         ###   ########.fr       */
+/*   Updated: 2026/01/17 17:09:38 by rd-agost         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -141,6 +141,7 @@ void				ft_error_exit(char *msg);
 void				ft_print_usage(void);
 int					ft_strcmp(const char *s1, const char *s2);
 void				ft_putstr_fd(char *s, int fd);
+int					ft_validate_julia_params(char **params);
 
 
 #endif
