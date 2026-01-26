@@ -6,7 +6,7 @@
 /*   By: rd-agost <rd-agost@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/16 16:17:35 by rd-agost          #+#    #+#             */
-/*   Updated: 2026/01/17 15:14:10 by rd-agost         ###   ########.fr       */
+/*   Updated: 2026/01/26 15:01:04 by rd-agost         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,7 @@ static int	interpol_color(int color1, int color2, double t)
 	return ((r << 16) | (g << 8) | b);
 }
 
-static void	generate_palette(int *colors, int size)
+void	ft_generate_palette(int *colors, int size)
 {
 	int		i;
 	double	t;
@@ -62,25 +62,6 @@ static void	generate_palette(int *colors, int size)
 		else
 			colors[i] = interpol_color(key_colors[3], key_colors[4], t - 3.0);
 		i++;
-	}
-}
-
-void	ft_palette_init(t_color_palette *pal, int size)
-{
-	pal->colors = malloc(sizeof(int) * size);
-	if (!pal->colors)
-		return;
-	pal->size = size;
-	pal->shift_offset = 0;
-	generate_palette(pal->colors, size);
-}
-
-void	ft_palette_destroy(t_color_palette *pal)
-{
-	if (pal->colors)
-	{
-		free(pal->colors);
-		pal->colors = NULL;
 	}
 }
 

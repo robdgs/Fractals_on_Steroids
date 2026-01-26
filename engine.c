@@ -6,42 +6,19 @@
 /*   By: rd-agost <rd-agost@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/16 16:15:46 by rd-agost          #+#    #+#             */
-/*   Updated: 2026/01/17 14:29:58 by rd-agost         ###   ########.fr       */
+/*   Updated: 2026/01/26 15:36:45 by rd-agost         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "fractol.h"
 
-static int	ft_mandelbrot_compute(double px, double py, t_fractal_engine *eng)
-{
-	double	zr, zi, zr_tmp;
-	double	zr2, zi2;
-	int		iter;
-
-	zr = 0.0;
-	zi = 0.0;
-	iter = 0;
-	while (iter < eng->max_iterations)
-	{
-		zr2 = zr * zr;
-		zi2 = zi * zi;
-		if (zr2 + zi2 > ESCAPE_RADIUS * ESCAPE_RADIUS)
-			return (iter);
-		zr_tmp = zr2 - zi2 + px;
-		zi = 2.0 * zr * zi + py;
-		zr = zr_tmp;
-		iter++;
-	}
-	return (iter);
-}
-
 t_fractal_ops	*ft_get_mandelbrot_ops(void)
 {
-	static t_fractal_ops	ops = {
-		.compute_point = ft_mandelbrot_compute,
-		.set_parameter = NULL,
-		.name = "Mandelbrot"
-	};
+	static t_fractal_ops	ops;
+
+	ops.compute_point = ft_mandelbrot_compute;
+	ops.set_parameter = NULL;
+	ops.name = "Mandelbrot";
 	return (&ops);
 }
 
@@ -51,36 +28,15 @@ static void	julia_set_param(t_fractal_engine *eng, double real, double imag)
 	eng->param_imag = imag;
 }
 
-static int	julia_compute(double zr, double zi, t_fractal_engine *eng)
-{
-	double	zr_tmp, zr2, zi2;
-	int		iter;
-
-	iter = 0;
-	while (iter < eng->max_iterations)
-	{
-		zr2 = zr * zr;
-		zi2 = zi * zi;
-		
-		if (zr2 + zi2 > ESCAPE_RADIUS * ESCAPE_RADIUS)
-			return (iter);
-		zr_tmp = zr2 - zi2 + eng->param_real;
-		zi = 2.0 * zr * zi + eng->param_imag;
-		zr = zr_tmp;
-		
-		iter++;
-	}
-	return (iter);
-}
-
 t_fractal_ops	*ft_get_julia_ops(void)
 {
-	static t_fractal_ops	ops = {
-		.compute_point = julia_compute,
-		.set_parameter = julia_set_param,
-		.name = "Julia"
-	};
-	return (&ops);
+	static t_fractal_ops	ops;
+
+	ops.compute_point = julia_compute;
+	ops.set_parameter = julia_set_param;
+	ops.name = "Julia";
+	return (&ops)
+
 }
 
 t_fractal_engine	*ft_engine_create(char *type)
@@ -110,9 +66,4 @@ void	ft_engine_destroy(t_fractal_engine *engine)
 {
 	if (engine)
 		free(engine);
-}
-
-int	ft_engine_com(t_fractal_engine *eng, double x, double y)
-{
-	return (eng->ops->compute_point(x, y, eng));
 }

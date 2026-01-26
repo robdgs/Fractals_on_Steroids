@@ -6,7 +6,7 @@
 /*   By: rd-agost <rd-agost@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/16 15:25:32 by rd-agost          #+#    #+#             */
-/*   Updated: 2026/01/17 17:09:38 by rd-agost         ###   ########.fr       */
+/*   Updated: 2026/01/26 15:19:11 by rd-agost         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,12 +97,22 @@ t_app_state			*ft_app_create(char *fractal_type, char **params);
 void				ft_app_destroy(t_app_state *app);
 void				ft_app_run(t_app_state *app);
 
+/* core iniiters*/
+void				ft_app_init_defaults(t_app_state *app);
+void				ft_init_mlx(t_app_state *app);
+void				ft_init_window(t_app_state *app);
+void				ft_init_render_engine(t_app_state *app, char *fractal_type);
+
 /* engine */
 t_fractal_engine	*ft_engine_create(char *type);
 void				ft_engine_destroy(t_fractal_engine *engine);
+
+/* fractals computing  - engine_fractals	*/
+int					ft_mandel_comp(double px, double py, t_fractal_engine *eng);
+int					ft_julia_comp(double zr, double zi, t_fractal_engine *eng);
 int					ft_engine_com(t_fractal_engine *eng, double x, double y);
 
-/* fractal implementations */
+/* fractal implementations - engine */
 t_fractal_ops		*ft_get_mandelbrot_ops(void);
 t_fractal_ops		*ft_get_julia_ops(void);
 
@@ -127,6 +137,7 @@ void				ft_palette_destroy(t_color_palette *pal);
 int					ft_palette_get_color(t_color_palette *pal, int iter,
 						int max_iter);
 void				ft_palette_shift(t_color_palette *pal, int amount);
+void				ft_generate_palette(int *colors, int size);
 /* events */
 typedef int			(*t_event_handler)(int code, void *data);
 void				ft_events_register(t_app_state *app);
