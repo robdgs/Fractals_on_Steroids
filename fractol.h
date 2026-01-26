@@ -6,7 +6,7 @@
 /*   By: rd-agost <rd-agost@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/16 15:25:32 by rd-agost          #+#    #+#             */
-/*   Updated: 2026/01/26 15:19:11 by rd-agost         ###   ########.fr       */
+/*   Updated: 2026/01/26 17:56:38 by rd-agost         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -138,15 +138,16 @@ int					ft_palette_get_color(t_color_palette *pal, int iter,
 						int max_iter);
 void				ft_palette_shift(t_color_palette *pal, int amount);
 void				ft_generate_palette(int *colors, int size);
+
 /* events */
-typedef int			(*t_event_handler)(int code, void *data);
+//typedef int	(*t_event_handler)(int code, void *data);
 void				ft_events_register(t_app_state *app);
 int					ft_event_key_press(int key, t_app_state *app);
 int					ft_event_m_press(int btn, int x, int y, t_app_state *app);
 int					ft_event_m_move(int x, int y, t_app_state *app);
 int					ft_event_close(t_app_state *app);
 
-/* utility */
+/* utils */
 int					ft_parse_double(char *str, double *out);
 void				ft_error_exit(char *msg);
 void				ft_print_usage(void);
@@ -154,5 +155,10 @@ int					ft_strcmp(const char *s1, const char *s2);
 void				ft_putstr_fd(char *s, int fd);
 int					ft_validate_julia_params(char **params);
 
+/* parser */
+int					ft_isspace(char c);
+int					ft_isdigit(char c);
+int					ft_validate_number_format(char *str);
+double				ft_atof(char *str);
 
 #endif

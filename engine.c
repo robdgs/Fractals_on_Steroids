@@ -6,7 +6,7 @@
 /*   By: rd-agost <rd-agost@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/16 16:15:46 by rd-agost          #+#    #+#             */
-/*   Updated: 2026/01/26 15:36:45 by rd-agost         ###   ########.fr       */
+/*   Updated: 2026/01/26 17:42:23 by rd-agost         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ t_fractal_ops	*ft_get_mandelbrot_ops(void)
 {
 	static t_fractal_ops	ops;
 
-	ops.compute_point = ft_mandelbrot_compute;
+	ops.compute_point = ft_mandel_comp;
 	ops.set_parameter = NULL;
 	ops.name = "Mandelbrot";
 	return (&ops);
@@ -32,11 +32,10 @@ t_fractal_ops	*ft_get_julia_ops(void)
 {
 	static t_fractal_ops	ops;
 
-	ops.compute_point = julia_compute;
+	ops.compute_point = ft_julia_comp;
 	ops.set_parameter = julia_set_param;
 	ops.name = "Julia";
-	return (&ops)
-
+	return (&ops);
 }
 
 t_fractal_engine	*ft_engine_create(char *type)

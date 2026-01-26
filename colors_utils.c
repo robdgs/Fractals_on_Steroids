@@ -6,7 +6,7 @@
 /*   By: rd-agost <rd-agost@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/26 14:58:32 by rd-agost          #+#    #+#             */
-/*   Updated: 2026/01/26 15:01:10 by rd-agost         ###   ########.fr       */
+/*   Updated: 2026/01/26 17:31:03 by rd-agost         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ void	ft_palette_init(t_color_palette *pal, int size)
 {
 	pal->colors = malloc(sizeof(int) * size);
 	if (!pal->colors)
-		return;
+		return ;
 	pal->size = size;
 	pal->shift_offset = 0;
 	ft_generate_palette(pal->colors, size);

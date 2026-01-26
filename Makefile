@@ -14,7 +14,9 @@ RED=\033[0;31m
 RESET=\033[0m
 
 SRC = main.c colors.c core.c engine.c engine_fractals.c events.c rendering.c \
-	utils.c viewport.c colors_utils.c core_initers.c
+	utils.c viewport.c colors_utils.c core_initers.c parser.c \
+	rendering_buffer.c 
+
 		
 
 all: $(NAME)
