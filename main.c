@@ -6,7 +6,7 @@
 /*   By: rd-agost <rd-agost@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/16 15:26:24 by rd-agost          #+#    #+#             */
-/*   Updated: 2026/01/26 17:59:23 by rd-agost         ###   ########.fr       */
+/*   Updated: 2026/02/19 13:50:01 by rd-agost         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,9 +53,9 @@ int	main(int ac, char **av)
 	if (!ft_validate_args(ac, av))
 		error_exit("Invalid arguments");
 	if (ac > 2)
-	app = ft_app_create(av[1], &av[2]);
+		app = ft_app_create(av[1], &av[2]);
 	else
-	app = ft_app_create(av[1], NULL);
+		app = ft_app_create(av[1], NULL);
 	if (!app)
 		error_exit("Failed to initialize application");
 	ft_app_run(app);

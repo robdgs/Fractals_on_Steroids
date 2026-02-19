@@ -6,7 +6,7 @@
 /*   By: rd-agost <rd-agost@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/16 16:17:35 by rd-agost          #+#    #+#             */
-/*   Updated: 2026/01/26 17:40:56 by rd-agost         ###   ########.fr       */
+/*   Updated: 2026/02/19 12:42:09 by rd-agost         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ static int	interpol_color(int color1, int color2, double t)
 	int	r[3];
 	int	g[3];
 	int	b[3];
-	
+
 	r[1] = (color1 >> 16) & 0xFF;
 	g[1] = (color1 >> 8) & 0xFF;
 	b[1] = color1 & 0xFF;
@@ -45,7 +45,7 @@ void	ft_generate_palette(int *colors, int size)
 	while (i < size)
 	{
 		t = (double)i / (double)(size - 1);
-		t = t * 4.0;/* Map to 0-4 range for 5 key colors */
+		t = t * 4.0;
 		if (t < 1.0)
 			colors[i] = interpol_color(key_colors[0], key_colors[1], t);
 		else if (t < 2.0)

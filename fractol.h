@@ -6,7 +6,7 @@
 /*   By: rd-agost <rd-agost@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/16 15:25:32 by rd-agost          #+#    #+#             */
-/*   Updated: 2026/01/26 17:56:38 by rd-agost         ###   ########.fr       */
+/*   Updated: 2026/02/19 14:12:53 by rd-agost         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,13 @@ typedef struct s_color_palette
 	int		size;
 	int		shift_offset;
 }	t_color_palette;
+
+/* point */
+typedef struct s_point
+{
+	double	x;
+	double	y;
+}	t_point;
 
 /* viewport*/
 typedef struct s_viewport
@@ -121,7 +128,7 @@ void				ft_viewport_init(t_viewport *vp);
 void				ft_vport_zoom(t_viewport *vp, double factor, int x, int y);
 void				ft_viewport_pan(t_viewport *vp, double dx, double dy);
 void				ft_viewport_screen_to_world(t_viewport *vp, int sx, int sy,
-						double *wx, double *wy);
+						t_point *world);
 
 /* rendering */
 t_render_buffer		*ft_buf_create(void *mlx, int width, int height);
